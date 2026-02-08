@@ -1,0 +1,152 @@
+:root {
+  --bg: #121316;
+  --card: #1e1f25;
+  --accent: #4cd964;
+  --text: #eaeaf0;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* HERO */
+.hero {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(120deg, #1e1f25, #2b2c34);
+  text-align: center;
+  padding: 40px;
+}
+
+.hero-content h1 {
+  font-size: 42px;
+}
+
+.hero-content p {
+  max-width: 520px;
+  opacity: 0.85;
+}
+
+/* LAYOUT */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  animation: fadeIn 0.6s ease;
+}
+
+.hidden { display: none; }
+
+fieldset {
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+legend { padding: 0 8px; }
+
+label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #2a2b33;
+  color: white;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.error {
+  color: #ff6b6b;
+  font-size: 12px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* BUTTONS */
+.btn {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #0e120f;
+  font-weight: 700;
+}
+
+.btn.secondary {
+  background: #444;
+  color: white;
+}
+
+/* RESULTS */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.result-box {
+  background: #2a2b33;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.total {
+  grid-column: span 2;
+  font-size: 18px;
+}
+
+.interpretation {
+  margin: 12px 0;
+  font-weight: 600;
+}
+
+/* TIPS */
+#tipsList li {
+  margin-bottom: 8px;
+}
+
+/* ANIM */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eco Footprint Calculator</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <h1>Eco Footprint</h1>
+    <p>
+      Ekološki otisak predstavlja procenu količine CO₂ koju
+      proizvodimo kroz svakodnevne navike.
+    </p>
+    <button id="scrollBtn" class="btn primary">Izračunaj otisak</button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- FORM -->
+  <section id="calculator" class="card">
+    <h2>Unesite podatke</h2>
+
+    <form id="ecoForm">
+
+      <!-- TRANSPORT -->
+      <fieldset>
+        <legend>🚗 Transport</legend>
+
+        <label>
+          Prevoz
+          <select id="transportType" required>
+            <option value="">Izaberite</option>
+            <option value="car">Automobil</option>
+            <option value="bus">Autobus</option>
+            <option value="train">Voz</option>
+            <option value="plane">Avion</option>
+            <option value="bike">Bicikl</option>
+          </select>
+        </label>
+
+        <label>
+          Kilometri mesečno
+          <input type="number" id="km" min="0" required>
+          <span class="error" id="kmError"></span>
+        </label>
+      </fieldset>
+
+      <!-- ENERGY -->
+      <fieldset>
+        <legend>⚡ Energija</legend>
+
+        <label>
+          Potrošnja struje (kWh / mesec)
+          <input type="number" id="energy" min="0" required>
+          <span class="error" id="energyError"></span>
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" id="heating">
+          Koristim grejanje
+        </label>
+      </fieldset>
+
+      <!-- FOOD -->
+      <fieldset>
+        <legend>🥗 Ishrana</legend>
+
+        <label>
+          Tip ishrane
+          <select id="diet" required>
+            <option value="">Izaberite</option>
+            <option value="meat">Mesna</option>
+            <option value="mixed">Mešana</option>
+            <option value="vegetarian">Vegetarijanska</option>
+            <option value="vegan">Veganska</option>
+          </select>
+        </label>
+
+        <label>
+          Obroci sa mesom nedeljno
+          <input type="number" id="meals" min="0">
+        </label>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="button" id="calculateBtn" class="btn primary">
+          Izračunaj
+        </button>
+        <button type="reset" class="btn secondary">
+          Reset
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card hidden">
+    <h2>Rezultati</h2>
+
+    <div class="results-grid">
+      <div class="result-box">Transport: <strong id="rTransport"></strong> kg</div>
+      <div class="result-box">Energija: <strong id="rEnergy"></strong> kg</div>
+      <div class="result-box">Ishrana: <strong id="rFood"></strong> kg</div>
+      <div class="result-box total">
+        Ukupno: <strong id="rTotal"></strong> kg CO₂ / mesec
+      </div>
+    </div>
+
+    <p id="interpretation" class="interpretation"></p>
+
+    <canvas id="chart"></canvas>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section id="tips" class="card hidden">
+    <h2>Preporuke</h2>
+    <ul id="tipsList"></ul>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
